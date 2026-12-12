@@ -7,7 +7,7 @@ import xbmcaddon
 
 from datetime import date, datetime, timedelta
 
-from resources.lib.utils import get_url, day_translation, day_translation_short, plugin_id
+from resources.lib.utils import get_url, day_translation, day_translation_short, plugin_id, get_channel_numbers_mode, tr
 from resources.lib.channels import Channels 
 from resources.lib.epg import epg_listitem, get_epg_date
 
@@ -19,15 +19,15 @@ def list_archive(label):
     addon = xbmcaddon.Addon()
     xbmcplugin.setPluginCategory(_handle, label)
     channels_list = Channels().get_channels_list('channel_number')
-    channel_numbers = addon.getSetting('channel_numbers')
+    channel_numbers = get_channel_numbers_mode()
     cnt = 0
     for number in sorted(channels_list.keys()):
         channel = channels_list[number]
         if channel.get('timeshift', True):
             cnt += 1
-            if channel_numbers == 'číslo kanálu':
+            if channel_numbers == 'number':
                 channel_number = f"{number}. "
-            elif channel_numbers == 'pořadové číslo':
+            elif channel_numbers == 'order':
                 channel_number = f"{cnt}. "
             else:
                 channel_number = ""
@@ -53,9 +53,9 @@ def list_archive_days(id, label):
         day = today - timedelta(days=i)
         day_idx = day.strftime('%w')
         if i == 0:
-            den_label, den = 'Dnes', 'Dnes'
+            den_label, den = tr(30007), tr(30007)
         elif i == 1:
-            den_label, den = 'Včera', 'Včera'
+            den_label, den = tr(30008), tr(30008)
         else:
             formatted_date = day.strftime('%d.%m.')
             den_label = f"{day_translation_short[day_idx]} {formatted_date}"
@@ -83,7 +83,7 @@ def list_program(id, day_min, label):
         day = date.today() - timedelta(days=day_min + 1)
         den_label = f"{day_translation_short[day.strftime('%w')]} {day.strftime('%d.%m.')}"
         url = get_url(action='list_program', id=id, day_min=day_min + 1, label=f"{label.rsplit(' / ')[0]} / {den_label}")
-        item = xbmcgui.ListItem(label='Předchozí den')
+        item = xbmcgui.ListItem(label=tr(30009))
         arrow = os.path.join(icons_dir, 'previous_arrow.png')
         item.setArt({'thumb': arrow, 'icon': arrow})
         xbmcplugin.addDirectoryItem(_handle, url, item, True)
@@ -97,7 +97,7 @@ def list_program(id, day_min, label):
             item_label = (f"{day_translation_short[dt_start.strftime('%w')]} {dt_start.strftime('%d.%m. %H:%M')} - {dt_end.strftime('%H:%M')} | {item_data['title']}")
             list_item = xbmcgui.ListItem(label=item_label)
             list_item = epg_listitem(list_item=list_item, epg=item_data, icon=None)
-            menus = [('Přidat nahrávku', f'RunPlugin(plugin://{plugin_id}?action=add_recording&epgId={item_data["epgId"]})')]
+            menus = [(tr(30010), f'RunPlugin(plugin://{plugin_id}?action=add_recording&epgId={item_data["epgId"]})')]
             list_item.addContextMenuItems(menus)
             list_item.setContentLookup(False)
             list_item.setProperty('IsPlayable', 'true')
@@ -108,7 +108,7 @@ def list_program(id, day_min, label):
         day = date.today() - timedelta(days=day_min - 1)
         den_label = f"{day_translation_short[day.strftime('%w')]} {day.strftime('%d.%m.')}"
         url = get_url(action='list_program', id=id, day_min=day_min - 1, label=f"{label.rsplit(' / ')[0]} / {den_label}")
-        item = xbmcgui.ListItem(label='Následující den')
+        item = xbmcgui.ListItem(label=tr(30011))
         arrow = os.path.join(icons_dir, 'next_arrow.png')
         item.setArt({'thumb': arrow, 'icon': arrow})
         xbmcplugin.addDirectoryItem(_handle, url, item, True)

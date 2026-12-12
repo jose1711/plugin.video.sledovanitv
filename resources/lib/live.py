@@ -8,7 +8,7 @@ from datetime import datetime
 
 from resources.lib.channels import Channels 
 from resources.lib.epg import epg_listitem, get_live_epg
-from resources.lib.utils import get_url, get_color, get_label_color, plugin_id, get_kodi_version
+from resources.lib.utils import get_url, get_color, get_label_color, plugin_id, get_kodi_version, get_channel_numbers_mode, tr
 
 def list_live(label):
     """Live TV - seznam kanálů""" 
@@ -18,7 +18,7 @@ def list_live(label):
     xbmcplugin.setPluginCategory(_handle, label)
     if addon.getSetting('default_tv_view') == 'false':
         xbmcplugin.setContent(_handle, 'tvshows')
-    channel_numbers = addon.getSetting('channel_numbers')        
+    channel_numbers = get_channel_numbers_mode()        
     kodi_version = get_kodi_version()
 
     channels_list = Channels().get_channels_list('channel_number')
@@ -27,9 +27,9 @@ def list_live(label):
     for cnt, num in enumerate(sorted(channels_list.keys()), 1):
         channel = channels_list[num]
         channel_id = channel['id']
-        if channel_numbers == 'číslo kanálu':
+        if channel_numbers == 'number':
             channel_number = f"{num}. "
-        elif channel_numbers == 'pořadové číslo':
+        elif channel_numbers == 'order':
             channel_number = f"{cnt}. "
         else:
             channel_number = ""
@@ -49,15 +49,15 @@ def list_live(label):
             if channel_id in epg_next:
                 nxt = epg_next[channel_id]
                 nxt_range = f"{fmt_time(nxt['start'])} - {fmt_time(nxt['end'])}"
-                plot += f"\n\n[COLOR=darkgray]Následuje:\n{nxt['title']} | {nxt_range}[/COLOR]"
+                plot += f"\n\n[COLOR=darkgray]{tr(30155)}\n{nxt['title']} | {nxt_range}[/COLOR]"
             if kodi_version >= 20:
                 infotag = list_item.getVideoInfoTag()
                 infotag.setPlot(plot)
                 infotag.setTitle(item['title'])
             else:
                 list_item.setInfo('video', {'plot': plot, 'title': item['title']})
-            menus = [('Přehrát od začátku', f"PlayMedia(plugin://{plugin_id}?action=play_stream&channelKey={channel_id}&epgId={epgId}&fromstart=True)"),
-                    ( 'Přidat nahrávku', f'RunPlugin(plugin://{plugin_id}?action=add_recording&epgId={epgId})')]
+            menus = [(tr(30070), f"PlayMedia(plugin://{plugin_id}?action=play_stream&channelKey={channel_id}&epgId={epgId}&fromstart=True)"),
+                    ( tr(30010), f'RunPlugin(plugin://{plugin_id}?action=add_recording&epgId={epgId})')]
             list_item.addContextMenuItems(menus)
         else: # pokud se nepodaří načíst data ke kanálu v EPG
             list_item.setArt({'thumb': icon, 'icon': icon})

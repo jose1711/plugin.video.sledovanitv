@@ -1,0 +1,647 @@
+# SledováníTV language file
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk_SK\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30000"
+msgid "Live TV"
+msgstr "Živé vysielanie"
+
+msgctxt "#30001"
+msgid "Archive"
+msgstr "Archív"
+
+msgctxt "#30002"
+msgid "Recordings"
+msgstr "Nahrávky"
+
+msgctxt "#30003"
+msgid "TV tips"
+msgstr "TV tipy"
+
+msgctxt "#30004"
+msgid "Video library"
+msgstr "Videotéka"
+
+msgctxt "#30005"
+msgid "Search"
+msgstr "Vyhľadávanie"
+
+msgctxt "#30006"
+msgid "SledováníTV settings"
+msgstr "Nastavenia SledováníTV"
+
+msgctxt "#30007"
+msgid "Today"
+msgstr "Dnes"
+
+msgctxt "#30008"
+msgid "Yesterday"
+msgstr "Včera"
+
+msgctxt "#30009"
+msgid "Previous day"
+msgstr "Predchádzajúci deň"
+
+msgctxt "#30010"
+msgid "Add recording"
+msgstr "Pridať nahrávku"
+
+msgctxt "#30011"
+msgid "Next day"
+msgstr "Nasledujúci deň"
+
+msgctxt "#30012"
+msgid "Manual editing"
+msgstr "Ručná úprava"
+
+msgctxt "#30013"
+msgid "Custom channel groups"
+msgstr "Vlastné skupiny kanálov"
+
+msgctxt "#30014"
+msgid "Update channels"
+msgstr "Aktualizovať kanály"
+
+msgctxt "#30015"
+msgid "Restore channel list"
+msgstr "Obnoviť zoznam kanálov"
+
+msgctxt "#30016"
+msgid "Increase numbers from here"
+msgstr "Zvýšiť čísla odtiaľto"
+
+msgctxt "#30017"
+msgid "Decrease numbers from here"
+msgstr "Znížiť čísla odtiaľto"
+
+msgctxt "#30018"
+msgid "Remove channel"
+msgstr "Odstrániť kanál"
+
+msgctxt "#30019"
+msgid "Channel number"
+msgstr "Číslo kanála"
+
+msgctxt "#30020"
+msgid "Increase"
+msgstr "Zväčšiť"
+
+msgctxt "#30021"
+msgid "Decrease"
+msgstr "Zmenšiť"
+
+msgctxt "#30022"
+msgid "Enter a valid number!"
+msgstr "Zadajte platné číslo!"
+
+msgctxt "#30023"
+msgid "No backup exists"
+msgstr "Neexistuje žiadna záloha"
+
+msgctxt "#30024"
+msgid "New group"
+msgstr "Nová skupina"
+
+msgctxt "#30025"
+msgid "[B]All channels[/B]"
+msgstr "[B]Všetky kanály[/B]"
+
+msgctxt "#30026"
+msgid "All channels"
+msgstr "Všetky kanály"
+
+msgctxt "#30027"
+msgid "Channel list / Channel groups"
+msgstr "Zoznam kanálov / Skupiny kanálov"
+
+msgctxt "#30028"
+msgid "Select group"
+msgstr "Vybrať skupinu"
+
+msgctxt "#30029"
+msgid "Delete group"
+msgstr "Zmazať skupinu"
+
+msgctxt "#30030"
+msgid "Group name"
+msgstr "Názov skupiny"
+
+msgctxt "#30031"
+msgid "A group name is required"
+msgstr "Je nutné zadať názov skupiny"
+
+msgctxt "#30032"
+msgid "The group name is already in use"
+msgstr "Názov skupiny je už použitý"
+
+msgctxt "#30033"
+msgid " Add channel"
+msgstr " Pridať kanál"
+
+msgctxt "#30034"
+msgid " Add all channels"
+msgstr " Pridať všetky kanály"
+
+msgctxt "#30035"
+msgid "Remove from group"
+msgstr "Odstrániť zo skupiny"
+
+msgctxt "#30036"
+msgid "Delete channel group"
+msgstr "Zmazanie skupiny kanálov"
+
+msgctxt "#30037"
+msgid "Really delete the channel group "
+msgstr "Naozaj zmazať skupinu kanálov "
+
+msgctxt "#30038"
+msgid "No"
+msgstr "Nie"
+
+msgctxt "#30039"
+msgid "Yes"
+msgstr "Áno"
+
+msgctxt "#30040"
+msgid "The group is empty"
+msgstr "Skupina je prázdna"
+
+msgctxt "#30041"
+msgid "Problem loading channels"
+msgstr "Problém pri načítaní kanálov"
+
+msgctxt "#30042"
+msgid "The channel list has been reset"
+msgstr "Zoznam kanálov bol resetovaný"
+
+msgctxt "#30043"
+msgid "Channel update"
+msgstr "Aktualizácia kanálov"
+
+msgctxt "#30044"
+msgid "Perform a complete reset or just update the existing channel list?"
+msgstr "Vykonať kompletný reset alebo len aktualizovať existujúci zoznam kanálov?"
+
+msgctxt "#30045"
+msgid "Update"
+msgstr "Aktualizovať"
+
+msgctxt "#30046"
+msgid "Complete reset"
+msgstr "Kompletný reset"
+
+msgctxt "#30047"
+msgid "The channel list has been updated"
+msgstr "Zoznam kanálov bol aktualizovaný"
+
+msgctxt "#30048"
+msgid "Backup not found"
+msgstr "Záloha nebola nájdená"
+
+msgctxt "#30049"
+msgid "The channel list has been restored"
+msgstr "Zoznam kanálov bol obnovený"
+
+msgctxt "#30050"
+msgid "Error loading the backup"
+msgstr "Chyba pri načítaní zálohy"
+
+msgctxt "#30051"
+msgid "Error saving the group"
+msgstr "Chyba pri ukladaní skupiny"
+
+msgctxt "#30052"
+msgid "Problem loading devices"
+msgstr "Problém pri načítaní zariadení"
+
+msgctxt "#30053"
+msgid "You are trying to remove this device. Pair a new device first."
+msgstr "Snažíte sa odstrániť toto zariadenie. Najprv urobte nové párovanie."
+
+msgctxt "#30054"
+msgid "Delete device"
+msgstr "Zmazanie zariadenia"
+
+msgctxt "#30055"
+msgid "Do you really want to delete the device {0}?"
+msgstr "Naozaj chcete zmazať zariadenie {0}?"
+
+msgctxt "#30056"
+msgid "Problem deleting the device"
+msgstr "Problém pri mazaní zariadenia"
+
+msgctxt "#30057"
+msgid "Device not found"
+msgstr "Zariadenie sa nenašlo"
+
+msgctxt "#30058"
+msgid "Problem downloading EPG"
+msgstr "Problém pri sťahovaní EPG"
+
+msgctxt "#30059"
+msgid "Set the directory for the playlist and EPG!"
+msgstr "Nastavte adresár pre playlist a EPG!"
+
+msgctxt "#30060"
+msgid "Error saving the playlist (write test failed)"
+msgstr "Chyba pri ukladaní playlistu (test zápisu zlyhal)"
+
+msgctxt "#30061"
+msgid "The playlist has been saved"
+msgstr "Playlist bol uložený"
+
+msgctxt "#30062"
+msgid "Error saving the playlist"
+msgstr "Chyba pri ukladaní playlistu"
+
+msgctxt "#30063"
+msgid "No data returned!"
+msgstr "Nevrátili sa žiadne dáta!"
+
+msgctxt "#30064"
+msgid "Error saving EPG (write test failed)"
+msgstr "Chyba pri ukladaní EPG (test zápisu zlyhal)"
+
+msgctxt "#30065"
+msgid "Downloading EPG data"
+msgstr "Sťahovanie EPG dát"
+
+msgctxt "#30066"
+msgid "Generating XML..."
+msgstr "Prebieha generovanie XML..."
+
+msgctxt "#30067"
+msgid "EPG has been saved"
+msgstr "EPG bolo uložené"
+
+msgctxt "#30068"
+msgid "Error generating EPG!"
+msgstr "Chyba pri generovaní EPG!"
+
+msgctxt "#30069"
+msgid "Programme not found in SledováníTV! Are you using EPG from the SledováníTV add-on?"
+msgstr "Program sa vo SledováníTV nenašiel! Používate EPG z doplnku SledováníTV?"
+
+msgctxt "#30070"
+msgid "Play from the beginning"
+msgstr "Prehrať od začiatku"
+
+msgctxt "#30071"
+msgid "Problem setting the active profile"
+msgstr "Problém pri nastavení aktívneho profilu"
+
+msgctxt "#30072"
+msgid "Problem loading profiles"
+msgstr "Problém pri načítaní profilov"
+
+msgctxt "#30073"
+msgid "Schedule recordings"
+msgstr "Plánovanie nahrávok"
+
+msgctxt "#30074"
+msgid "Scheduling"
+msgstr "Plánovanie"
+
+msgctxt "#30075"
+msgid "Problem loading recordings"
+msgstr "Problém pri načítaní nahrávok"
+
+msgctxt "#30076"
+msgid "Delete recording"
+msgstr "Zmazať nahrávku"
+
+msgctxt "#30077"
+msgid "Tomorrow"
+msgstr "Zajtra"
+
+msgctxt "#30078"
+msgid "Error adding the recording"
+msgstr "Chyba pri pridávaní nahrávky"
+
+msgctxt "#30079"
+msgid "Recording added"
+msgstr "Nahrávka bola pridaná"
+
+msgctxt "#30080"
+msgid "Error deleting the recording"
+msgstr "Chyba pri mazaní nahrávky"
+
+msgctxt "#30081"
+msgid "New search"
+msgstr "Nové hľadanie"
+
+msgctxt "#30082"
+msgid "Delete"
+msgstr "Zmazať"
+
+msgctxt "#30083"
+msgid "Search"
+msgstr "Hľadať"
+
+msgctxt "#30084"
+msgid "A search string is required"
+msgstr "Je potrebné zadať hľadaný reťazec"
+
+msgctxt "#30085"
+msgid "Problem searching"
+msgstr "Problém pri vyhľadávaní"
+
+msgctxt "#30086"
+msgid "Problem pairing"
+msgstr "Problém pri párovaní"
+
+msgctxt "#30087"
+msgid "Problem logging in"
+msgstr "Problém pri prihlásení"
+
+msgctxt "#30088"
+msgid "Device not paired. Trying to pair ..."
+msgstr "Nespárované zariadenie. Skúšam spárovať ..."
+
+msgctxt "#30089"
+msgid "A new session has been created"
+msgstr "Bolo vytvorené nové sedenie"
+
+msgctxt "#30090"
+msgid "Channels"
+msgstr "Kanály"
+
+msgctxt "#30091"
+msgid "Profiles"
+msgstr "Profily"
+
+msgctxt "#30092"
+msgid "Devices"
+msgstr "Zariadenia"
+
+msgctxt "#30093"
+msgid "Add-on settings"
+msgstr "Nastavenia doplnku"
+
+msgctxt "#30094"
+msgid "Incorrect PIN"
+msgstr "Nesprávny PIN"
+
+msgctxt "#30095"
+msgid "Playback problem"
+msgstr "Problém pri prehrávaní"
+
+msgctxt "#30096"
+msgid "The programme is no longer available"
+msgstr "Program už nie je dostupný"
+
+msgctxt "#30097"
+msgid "Monday"
+msgstr "Pondelok"
+
+msgctxt "#30098"
+msgid "Tuesday"
+msgstr "Utorok"
+
+msgctxt "#30099"
+msgid "Wednesday"
+msgstr "Streda"
+
+msgctxt "#30100"
+msgid "Thursday"
+msgstr "Štvrtok"
+
+msgctxt "#30101"
+msgid "Friday"
+msgstr "Piatok"
+
+msgctxt "#30102"
+msgid "Saturday"
+msgstr "Sobota"
+
+msgctxt "#30103"
+msgid "Sunday"
+msgstr "Nedeľa"
+
+msgctxt "#30104"
+msgid "Mon"
+msgstr "Po"
+
+msgctxt "#30105"
+msgid "Tue"
+msgstr "Ut"
+
+msgctxt "#30106"
+msgid "Wed"
+msgstr "St"
+
+msgctxt "#30107"
+msgid "Thu"
+msgstr "Št"
+
+msgctxt "#30108"
+msgid "Fri"
+msgstr "Pi"
+
+msgctxt "#30109"
+msgid "Sat"
+msgstr "So"
+
+msgctxt "#30110"
+msgid "Sun"
+msgstr "Ne"
+
+msgctxt "#30111"
+msgid "All login details must be filled in the settings"
+msgstr "V nastaveniach je nutné mať vyplnené všetky prihlasovacie údaje"
+
+msgctxt "#30112"
+msgid "Login details must be filled in the settings"
+msgstr "V nastaveniach je nutné mať vyplnené prihlasovacie údaje"
+
+msgctxt "#30113"
+msgid "The video library is not available"
+msgstr "Videotéka nie je dostupná"
+
+msgctxt "#30150"
+msgid "Number {0} is already used by {1}"
+msgstr "Číslo {0} už má {1}"
+
+msgctxt "#30151"
+msgid "{0} numbers from {1} by:"
+msgstr "{0} čísla od {1} o:"
+
+msgctxt "#30152"
+msgid "Backup from {0}.{1}.{2} at {3}:{4}:{5}"
+msgstr "Záloha z {0}.{1}.{2} o {3}:{4}:{5}"
+
+msgctxt "#30153"
+msgid "Channel groups"
+msgstr "Skupiny kanálov"
+
+msgctxt "#30154"
+msgid "Processing day: {0}"
+msgstr "Spracovávam deň: {0}"
+
+msgctxt "#30155"
+msgid "Next:"
+msgstr "Nasleduje:"
+
+msgctxt "#30200"
+msgid "Login"
+msgstr "Prihlásenie"
+
+msgctxt "#30201"
+msgid "Provider"
+msgstr "Poskytovateľ"
+
+msgctxt "#30202"
+msgid "Username"
+msgstr "Login"
+
+msgctxt "#30203"
+msgid "Password"
+msgstr "Heslo"
+
+msgctxt "#30204"
+msgid "Device ID"
+msgstr "Device Id"
+
+msgctxt "#30205"
+msgid "Device password"
+msgstr "Device Password"
+
+msgctxt "#30206"
+msgid "New session"
+msgstr "Nové sedenie"
+
+msgctxt "#30207"
+msgid "Pair the device again"
+msgstr "Znovu spárovať zariadenie"
+
+msgctxt "#30208"
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgctxt "#30209"
+msgid "Alternative label colour"
+msgstr "Alternatívna farba popisiek"
+
+msgctxt "#30210"
+msgid "Search history"
+msgstr "História vyhľadávania"
+
+msgctxt "#30211"
+msgid "Channel numbers"
+msgstr "Čísla kanálov"
+
+msgctxt "#30212"
+msgid "Hide the Settings item in the menu"
+msgstr "Skryť položku Nastavenia v menu"
+
+msgctxt "#30213"
+msgid "IPTV Simple Client"
+msgstr "IPTV Simple Client"
+
+msgctxt "#30214"
+msgid "Directory for playlist and EPG"
+msgstr "Adresár pre playlist a EPG"
+
+msgctxt "#30215"
+msgid "Playlist file"
+msgstr "Súbor s playlistom"
+
+msgctxt "#30216"
+msgid "Generate EPG automatically"
+msgstr "Automaticky generovať EPG"
+
+msgctxt "#30217"
+msgid "Show EPG generation notifications"
+msgstr "Zobrazovať informácie o generovaní EPG"
+
+msgctxt "#30218"
+msgid "EPG generation interval (hours)"
+msgstr "Interval generovania EPG (hod.)"
+
+msgctxt "#30219"
+msgid "Delay of generation after Kodi start (minutes)"
+msgstr "Posun začiatku generovania po štarte Kodi (v min.)"
+
+msgctxt "#30220"
+msgid "Number of past days to download EPG for"
+msgstr "Počet dní na sťahovanie EPG spätne"
+
+msgctxt "#30221"
+msgid "Number of future days to download EPG for"
+msgstr "Počet dní na sťahovanie EPG dopredu"
+
+msgctxt "#30222"
+msgid "Catchup mode"
+msgstr "Catchup mód"
+
+msgctxt "#30223"
+msgid "Generate playlist"
+msgstr "Generovať playlist"
+
+msgctxt "#30224"
+msgid "Generate EPG"
+msgstr "Generovať EPG"
+
+msgctxt "#30225"
+msgid "Logging"
+msgstr "Logovanie"
+
+msgctxt "#30226"
+msgid "Log requests"
+msgstr "Logovanie požiadaviek"
+
+msgctxt "#30227"
+msgid "Log responses"
+msgstr "Logovanie odpovedí"
+
+msgctxt "#30228"
+msgid "Do not log large responses"
+msgstr "Nelogovať veľké odpovede"
+
+msgctxt "#30300"
+msgid "do not show"
+msgstr "nezobrazovať"
+
+msgctxt "#30301"
+msgid "channel number"
+msgstr "číslo kanála"
+
+msgctxt "#30302"
+msgid "sequence number"
+msgstr "poradové číslo"
+
+msgctxt "#30303"
+msgid "playlist.m3u"
+msgstr "playlist.m3u"
+
+msgctxt "#30304"
+msgid "playlist.txt (for Android)"
+msgstr "playlist.txt (pre Android)"
+
+msgctxt "#30305"
+msgid "Add to favourites"
+msgstr "Pridať k obľúbeným"
+
+msgctxt "#30306"
+msgid "Remove from favourites"
+msgstr "Odstrániť z obľúbených"
+
+msgctxt "#30307"
+msgid "Added to favourites"
+msgstr "Pridané k obľúbeným"
+
+msgctxt "#30308"
+msgid "Removed from favourites"
+msgstr "Odstránené z obľúbených"
+
+msgctxt "#30309"
+msgid "The action failed"
+msgstr "Akciu sa nepodarilo vykonať"
+
+msgctxt "#30310"
+msgid "Play archive and recordings with the native player (seeking works)"
+msgstr "Prehrávať archív a nahrávky natívnym prehrávačom (funguje pretáčanie)"
+

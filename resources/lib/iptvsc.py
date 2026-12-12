@@ -9,7 +9,7 @@ from datetime import datetime, timezone, timedelta
 import time
 
 from resources.lib.channels import Channels
-from resources.lib.utils import plugin_id, replace_by_html_entity, display_message, log_message
+from resources.lib.utils import plugin_id, replace_by_html_entity, display_message, log_message, tr
 from resources.lib.epg import get_epg_date
 from resources.lib.recordings import add_recording
 
@@ -44,13 +44,13 @@ def generate_playlist(output_file=''):
     addon = xbmcaddon.Addon()
     output_dir = addon.getSetting('output_dir')
     if not output_dir:
-        display_message('Nastav adresář pro playlist a EPG!')
+        display_message(tr(30059))
         return
     if save_file_test() == 0:
-        display_message('Chyba při uložení playlistu (test zápisu selhal)')
+        display_message(tr(30060))
         return
     if not output_file:
-        ext = 'm3u' if addon.getSetting('playlist_filename') == 'playlist.m3u' else 'txt'
+        ext = 'txt' if addon.getSetting('playlist_filename') in ('1',) or 'txt' in addon.getSetting('playlist_filename') else 'm3u'
         output_file = os.path.join(output_dir, f'playlist.{ext}')
     channels = Channels()
     channels_list = channels.get_channels_list('channel_number')
@@ -83,11 +83,11 @@ def generate_playlist(output_file=''):
         success = f.write(content)
         f.close()
         if success:
-            display_message('Playlist byl uložený', 'info')
+            display_message(tr(30061), 'info')
         else:
             raise IOError("Zápis do souboru selhal")
     except Exception:
-        display_message('Chyba při uložení playlistu')
+        display_message(tr(30062))
 
 def generate_epg(output_file='', show_progress=True):
     """Generování EPG"""
@@ -96,10 +96,10 @@ def generate_epg(output_file='', show_progress=True):
     channels_list = channels.get_channels_list('channel_number')
     channels_list_by_id = channels.get_channels_list('id')
     if not channels_list:
-        display_message('Nevrácena žádná data!')
+        display_message(tr(30063))
         return
     if save_file_test() == 0:
-        display_message('Chyba při uložení EPG (test zápisu selhal)')
+        display_message(tr(30064))
         return
     if not output_file:
         output_dir = addon.getSetting('output_dir')
@@ -131,7 +131,7 @@ def generate_epg(output_file='', show_progress=True):
         total_days = len(days_range)
         if show_progress:
             dialog = xbmcgui.DialogProgressBG()
-            dialog.create('Stahování EPG dat', 'Probíhá generování XML...')
+            dialog.create(tr(30065), tr(30066))
         formatted_tz = "+0000"
         written = set() # (kanál, start) - pořady přes půlnoc vrací API v obou dnech
         for idx, day_offset in enumerate(days_range):
@@ -139,7 +139,7 @@ def generate_epg(output_file='', show_progress=True):
             date_str = current_day_dt.strftime('%d.%m.%Y')
             if show_progress and dialog:
                 percent = int((idx / max(1, total_days)) * 100)
-                dialog.update(percent, message=f"Zpracovávám den: {date_str}")
+                dialog.update(percent, message=tr(30154).format(date_str))
             epg_data = get_epg_date(channelKey=None, date=current_day_dt.strftime('%Y-%m-%d'))
             buffer = []
             for item_key in epg_data:
@@ -170,14 +170,14 @@ def generate_epg(output_file='', show_progress=True):
         f.close()
         if show_progress:
             dialog.close()
-            display_message('EPG bylo uložené', 'info')
+            display_message(tr(30067), 'info')
         elif addon.getSetting('epg_info') == 'true':
-            display_message('EPG bylo uložené', 'info')
+            display_message(tr(30067), 'info')
     except Exception as e:
         log_message(f"Chyba při generování EPG: {e!r}")
         if f: f.close()
         if dialog: dialog.close()
-        display_message('Chyba při generování EPG!')
+        display_message(tr(30068))
 
 def iptv_sc_rec(channelName, startdatetime):
     """Zpracování nahrávek z IPTV SC"""
@@ -189,4 +189,4 @@ def iptv_sc_rec(channelName, startdatetime):
     if len(epg) > 0 and from_ts in epg:
         add_recording(epg[from_ts]['epgId'])
     else:
-        display_message('Pořad ve SledováníTV nenalezen! Používáte EPG z doplňku SledováníTV?')
+        display_message(tr(30069))

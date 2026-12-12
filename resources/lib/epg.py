@@ -3,7 +3,7 @@ import time
 
 from resources.lib.session import Session
 from resources.lib.api import call_api
-from resources.lib.utils import get_kodi_version, display_message
+from resources.lib.utils import get_kodi_version, display_message, tr
 
 kodi_version = get_kodi_version()
 
@@ -13,7 +13,7 @@ def get_live_epg():
     epg_now, epg_next = {}, {}
     data = call_api(api = 'epg', data = {'detail': 'description,score,poster,backdrop,genres,rating', 'backdropSize' : '1280', 'posterSize' : '234', 'PHPSESSID' : Session().sessionid })    
     if 'err' in data or data.get('status', 0) != 1:
-        display_message('Problém při stažení EPG')
+        display_message(tr(30058))
         return {}, {}
     for channel_id, items in data.get('channels', {}).items():
         for item in items:
@@ -41,7 +41,7 @@ def get_epg_date(channelKey, date, duration = 1440):
         params['channels'] = channelKey
     data = call_api(api = 'epg', data = params)
     if 'err' in data or data.get('status', 0) != 1:
-        display_message('Problém při stažení EPG')
+        display_message(tr(30058))
         return {}
     else:
         for channel, items in data.get('channels', {}).items():
@@ -88,4 +88,14 @@ def epg_listitem(list_item, epg, icon):
             infotag.setYear(int(epg['year']))
         else:
             list_item.setInfo('video', {'year': int(epg['year'])})
+    if epg.get('duration') and str(epg['duration']).isdigit():
+        if kodi_version >= 20:
+            infotag.setDuration(int(epg['duration']))
+        else:
+            list_item.setInfo('video', {'duration': int(epg['duration'])})
+    if epg.get('genres'):
+        if kodi_version >= 20:
+            infotag.setGenres(list(epg['genres']))
+        else:
+            list_item.setInfo('video', {'genre': list(epg['genres'])})
     return list_item

@@ -1,0 +1,647 @@
+# SledováníTV language file
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30000"
+msgid "Live TV"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Archive"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Recordings"
+msgstr ""
+
+msgctxt "#30003"
+msgid "TV tips"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Video library"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Search"
+msgstr ""
+
+msgctxt "#30006"
+msgid "SledováníTV settings"
+msgstr ""
+
+msgctxt "#30007"
+msgid "Today"
+msgstr ""
+
+msgctxt "#30008"
+msgid "Yesterday"
+msgstr ""
+
+msgctxt "#30009"
+msgid "Previous day"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Add recording"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Next day"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Manual editing"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Custom channel groups"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Update channels"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Restore channel list"
+msgstr ""
+
+msgctxt "#30016"
+msgid "Increase numbers from here"
+msgstr ""
+
+msgctxt "#30017"
+msgid "Decrease numbers from here"
+msgstr ""
+
+msgctxt "#30018"
+msgid "Remove channel"
+msgstr ""
+
+msgctxt "#30019"
+msgid "Channel number"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Increase"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Decrease"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Enter a valid number!"
+msgstr ""
+
+msgctxt "#30023"
+msgid "No backup exists"
+msgstr ""
+
+msgctxt "#30024"
+msgid "New group"
+msgstr ""
+
+msgctxt "#30025"
+msgid "[B]All channels[/B]"
+msgstr ""
+
+msgctxt "#30026"
+msgid "All channels"
+msgstr ""
+
+msgctxt "#30027"
+msgid "Channel list / Channel groups"
+msgstr ""
+
+msgctxt "#30028"
+msgid "Select group"
+msgstr ""
+
+msgctxt "#30029"
+msgid "Delete group"
+msgstr ""
+
+msgctxt "#30030"
+msgid "Group name"
+msgstr ""
+
+msgctxt "#30031"
+msgid "A group name is required"
+msgstr ""
+
+msgctxt "#30032"
+msgid "The group name is already in use"
+msgstr ""
+
+msgctxt "#30033"
+msgid " Add channel"
+msgstr ""
+
+msgctxt "#30034"
+msgid " Add all channels"
+msgstr ""
+
+msgctxt "#30035"
+msgid "Remove from group"
+msgstr ""
+
+msgctxt "#30036"
+msgid "Delete channel group"
+msgstr ""
+
+msgctxt "#30037"
+msgid "Really delete the channel group "
+msgstr ""
+
+msgctxt "#30038"
+msgid "No"
+msgstr ""
+
+msgctxt "#30039"
+msgid "Yes"
+msgstr ""
+
+msgctxt "#30040"
+msgid "The group is empty"
+msgstr ""
+
+msgctxt "#30041"
+msgid "Problem loading channels"
+msgstr ""
+
+msgctxt "#30042"
+msgid "The channel list has been reset"
+msgstr ""
+
+msgctxt "#30043"
+msgid "Channel update"
+msgstr ""
+
+msgctxt "#30044"
+msgid "Perform a complete reset or just update the existing channel list?"
+msgstr ""
+
+msgctxt "#30045"
+msgid "Update"
+msgstr ""
+
+msgctxt "#30046"
+msgid "Complete reset"
+msgstr ""
+
+msgctxt "#30047"
+msgid "The channel list has been updated"
+msgstr ""
+
+msgctxt "#30048"
+msgid "Backup not found"
+msgstr ""
+
+msgctxt "#30049"
+msgid "The channel list has been restored"
+msgstr ""
+
+msgctxt "#30050"
+msgid "Error loading the backup"
+msgstr ""
+
+msgctxt "#30051"
+msgid "Error saving the group"
+msgstr ""
+
+msgctxt "#30052"
+msgid "Problem loading devices"
+msgstr ""
+
+msgctxt "#30053"
+msgid "You are trying to remove this device. Pair a new device first."
+msgstr ""
+
+msgctxt "#30054"
+msgid "Delete device"
+msgstr ""
+
+msgctxt "#30055"
+msgid "Do you really want to delete the device {0}?"
+msgstr ""
+
+msgctxt "#30056"
+msgid "Problem deleting the device"
+msgstr ""
+
+msgctxt "#30057"
+msgid "Device not found"
+msgstr ""
+
+msgctxt "#30058"
+msgid "Problem downloading EPG"
+msgstr ""
+
+msgctxt "#30059"
+msgid "Set the directory for the playlist and EPG!"
+msgstr ""
+
+msgctxt "#30060"
+msgid "Error saving the playlist (write test failed)"
+msgstr ""
+
+msgctxt "#30061"
+msgid "The playlist has been saved"
+msgstr ""
+
+msgctxt "#30062"
+msgid "Error saving the playlist"
+msgstr ""
+
+msgctxt "#30063"
+msgid "No data returned!"
+msgstr ""
+
+msgctxt "#30064"
+msgid "Error saving EPG (write test failed)"
+msgstr ""
+
+msgctxt "#30065"
+msgid "Downloading EPG data"
+msgstr ""
+
+msgctxt "#30066"
+msgid "Generating XML..."
+msgstr ""
+
+msgctxt "#30067"
+msgid "EPG has been saved"
+msgstr ""
+
+msgctxt "#30068"
+msgid "Error generating EPG!"
+msgstr ""
+
+msgctxt "#30069"
+msgid "Programme not found in SledováníTV! Are you using EPG from the SledováníTV add-on?"
+msgstr ""
+
+msgctxt "#30070"
+msgid "Play from the beginning"
+msgstr ""
+
+msgctxt "#30071"
+msgid "Problem setting the active profile"
+msgstr ""
+
+msgctxt "#30072"
+msgid "Problem loading profiles"
+msgstr ""
+
+msgctxt "#30073"
+msgid "Schedule recordings"
+msgstr ""
+
+msgctxt "#30074"
+msgid "Scheduling"
+msgstr ""
+
+msgctxt "#30075"
+msgid "Problem loading recordings"
+msgstr ""
+
+msgctxt "#30076"
+msgid "Delete recording"
+msgstr ""
+
+msgctxt "#30077"
+msgid "Tomorrow"
+msgstr ""
+
+msgctxt "#30078"
+msgid "Error adding the recording"
+msgstr ""
+
+msgctxt "#30079"
+msgid "Recording added"
+msgstr ""
+
+msgctxt "#30080"
+msgid "Error deleting the recording"
+msgstr ""
+
+msgctxt "#30081"
+msgid "New search"
+msgstr ""
+
+msgctxt "#30082"
+msgid "Delete"
+msgstr ""
+
+msgctxt "#30083"
+msgid "Search"
+msgstr ""
+
+msgctxt "#30084"
+msgid "A search string is required"
+msgstr ""
+
+msgctxt "#30085"
+msgid "Problem searching"
+msgstr ""
+
+msgctxt "#30086"
+msgid "Problem pairing"
+msgstr ""
+
+msgctxt "#30087"
+msgid "Problem logging in"
+msgstr ""
+
+msgctxt "#30088"
+msgid "Device not paired. Trying to pair ..."
+msgstr ""
+
+msgctxt "#30089"
+msgid "A new session has been created"
+msgstr ""
+
+msgctxt "#30090"
+msgid "Channels"
+msgstr ""
+
+msgctxt "#30091"
+msgid "Profiles"
+msgstr ""
+
+msgctxt "#30092"
+msgid "Devices"
+msgstr ""
+
+msgctxt "#30093"
+msgid "Add-on settings"
+msgstr ""
+
+msgctxt "#30094"
+msgid "Incorrect PIN"
+msgstr ""
+
+msgctxt "#30095"
+msgid "Playback problem"
+msgstr ""
+
+msgctxt "#30096"
+msgid "The programme is no longer available"
+msgstr ""
+
+msgctxt "#30097"
+msgid "Monday"
+msgstr ""
+
+msgctxt "#30098"
+msgid "Tuesday"
+msgstr ""
+
+msgctxt "#30099"
+msgid "Wednesday"
+msgstr ""
+
+msgctxt "#30100"
+msgid "Thursday"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Friday"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Saturday"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Sunday"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Mon"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Tue"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Wed"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Thu"
+msgstr ""
+
+msgctxt "#30108"
+msgid "Fri"
+msgstr ""
+
+msgctxt "#30109"
+msgid "Sat"
+msgstr ""
+
+msgctxt "#30110"
+msgid "Sun"
+msgstr ""
+
+msgctxt "#30111"
+msgid "All login details must be filled in the settings"
+msgstr ""
+
+msgctxt "#30112"
+msgid "Login details must be filled in the settings"
+msgstr ""
+
+msgctxt "#30113"
+msgid "The video library is not available"
+msgstr ""
+
+msgctxt "#30150"
+msgid "Number {0} is already used by {1}"
+msgstr ""
+
+msgctxt "#30151"
+msgid "{0} numbers from {1} by:"
+msgstr ""
+
+msgctxt "#30152"
+msgid "Backup from {0}.{1}.{2} at {3}:{4}:{5}"
+msgstr ""
+
+msgctxt "#30153"
+msgid "Channel groups"
+msgstr ""
+
+msgctxt "#30154"
+msgid "Processing day: {0}"
+msgstr ""
+
+msgctxt "#30155"
+msgid "Next:"
+msgstr ""
+
+msgctxt "#30200"
+msgid "Login"
+msgstr ""
+
+msgctxt "#30201"
+msgid "Provider"
+msgstr ""
+
+msgctxt "#30202"
+msgid "Username"
+msgstr ""
+
+msgctxt "#30203"
+msgid "Password"
+msgstr ""
+
+msgctxt "#30204"
+msgid "Device ID"
+msgstr ""
+
+msgctxt "#30205"
+msgid "Device password"
+msgstr ""
+
+msgctxt "#30206"
+msgid "New session"
+msgstr ""
+
+msgctxt "#30207"
+msgid "Pair the device again"
+msgstr ""
+
+msgctxt "#30208"
+msgid "Settings"
+msgstr ""
+
+msgctxt "#30209"
+msgid "Alternative label colour"
+msgstr ""
+
+msgctxt "#30210"
+msgid "Search history"
+msgstr ""
+
+msgctxt "#30211"
+msgid "Channel numbers"
+msgstr ""
+
+msgctxt "#30212"
+msgid "Hide the Settings item in the menu"
+msgstr ""
+
+msgctxt "#30213"
+msgid "IPTV Simple Client"
+msgstr ""
+
+msgctxt "#30214"
+msgid "Directory for playlist and EPG"
+msgstr ""
+
+msgctxt "#30215"
+msgid "Playlist file"
+msgstr ""
+
+msgctxt "#30216"
+msgid "Generate EPG automatically"
+msgstr ""
+
+msgctxt "#30217"
+msgid "Show EPG generation notifications"
+msgstr ""
+
+msgctxt "#30218"
+msgid "EPG generation interval (hours)"
+msgstr ""
+
+msgctxt "#30219"
+msgid "Delay of generation after Kodi start (minutes)"
+msgstr ""
+
+msgctxt "#30220"
+msgid "Number of past days to download EPG for"
+msgstr ""
+
+msgctxt "#30221"
+msgid "Number of future days to download EPG for"
+msgstr ""
+
+msgctxt "#30222"
+msgid "Catchup mode"
+msgstr ""
+
+msgctxt "#30223"
+msgid "Generate playlist"
+msgstr ""
+
+msgctxt "#30224"
+msgid "Generate EPG"
+msgstr ""
+
+msgctxt "#30225"
+msgid "Logging"
+msgstr ""
+
+msgctxt "#30226"
+msgid "Log requests"
+msgstr ""
+
+msgctxt "#30227"
+msgid "Log responses"
+msgstr ""
+
+msgctxt "#30228"
+msgid "Do not log large responses"
+msgstr ""
+
+msgctxt "#30300"
+msgid "do not show"
+msgstr ""
+
+msgctxt "#30301"
+msgid "channel number"
+msgstr ""
+
+msgctxt "#30302"
+msgid "sequence number"
+msgstr ""
+
+msgctxt "#30303"
+msgid "playlist.m3u"
+msgstr ""
+
+msgctxt "#30304"
+msgid "playlist.txt (for Android)"
+msgstr ""
+
+msgctxt "#30305"
+msgid "Add to favourites"
+msgstr ""
+
+msgctxt "#30306"
+msgid "Remove from favourites"
+msgstr ""
+
+msgctxt "#30307"
+msgid "Added to favourites"
+msgstr ""
+
+msgctxt "#30308"
+msgid "Removed from favourites"
+msgstr ""
+
+msgctxt "#30309"
+msgid "The action failed"
+msgstr ""
+
+msgctxt "#30310"
+msgid "Play archive and recordings with the native player (seeking works)"
+msgstr ""
+

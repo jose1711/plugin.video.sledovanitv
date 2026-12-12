@@ -16,20 +16,20 @@ from resources.lib.session import Session
 from resources.lib.channels import Channels
 from resources.lib.epg import epg_listitem
 from resources.lib.vod import add_vod_item
-from resources.lib.utils import get_url, plugin_id, display_message, day_translation_short
+from resources.lib.utils import get_url, plugin_id, display_message, day_translation_short, tr
 
 _handle = int(sys.argv[1])
 
 def list_search(label):
     """Vypíše menu pro vyhledávání včetně historie"""
     xbmcplugin.setPluginCategory(_handle, label)
-    list_item = xbmcgui.ListItem(label='Nové hledání')
-    url = get_url(action='program_search', query='-----', label=f"{label} / Nové hledání")
+    list_item = xbmcgui.ListItem(label=tr(30081))
+    url = get_url(action='program_search', query='-----', label=f"{label} / {tr(30081)}")
     xbmcplugin.addDirectoryItem(_handle, url, list_item, True)
     for item in load_search_history():
         list_item = xbmcgui.ListItem(label=item)
         url = get_url(action='program_search', query=item, label=f"{label} / {item}")
-        list_item.addContextMenuItems([('Smazat', f"RunPlugin(plugin://{plugin_id}?action=delete_search&query={quote(item)})")])
+        list_item.addContextMenuItems([(tr(30082), f"RunPlugin(plugin://{plugin_id}?action=delete_search&query={quote(item)})")])
         xbmcplugin.addDirectoryItem(_handle, url, list_item, True)
     xbmcplugin.endOfDirectory(_handle, cacheToDisc=False)
 
@@ -38,11 +38,11 @@ def program_search(query, label):
     xbmcplugin.setPluginCategory(_handle, label)
     xbmcplugin.setContent(_handle, 'movies')
     if query == '-----':
-        kb = xbmc.Keyboard('', 'Hledat')
+        kb = xbmc.Keyboard('', tr(30083))
         kb.doModal()
         if not kb.isConfirmed() or not kb.getText():
             if kb.isConfirmed(): 
-                display_message('Je potřeba zadat vyhledávaný řetězec')
+                display_message(tr(30084))
             xbmcplugin.endOfDirectory(_handle, succeeded=False)
             return
         query = kb.getText()
@@ -50,7 +50,7 @@ def program_search(query, label):
 
     data = call_api(api='epg-search', data={ 'query': query, 'detail': 'description,poster,backdrop', 'backdropSize': '1280', 'posterSize': '234', 'PHPSESSID': Session().sessionid})
     if 'err' in data or data.get('status', 0) != 1:
-        display_message('Problém při vyhledávání')
+        display_message(tr(30085))
         xbmcplugin.endOfDirectory(_handle, succeeded=False)
         return
     if 'events' in data and len(data['events']) > 0:

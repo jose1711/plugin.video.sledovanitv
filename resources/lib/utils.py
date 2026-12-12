@@ -14,8 +14,13 @@ from urllib.parse import urlencode
 import json
 
 plugin_id = 'plugin.video.sledovanitv'
-day_translation = {'1' : 'Pondělí', '2' : 'Úterý', '3' : 'Středa', '4' : 'Čtvrtek', '5' : 'Pátek', '6' : 'Sobota', '0' : 'Neděle'}  
-day_translation_short = {'1' : 'Po', '2' : 'Út', '3' : 'St', '4' : 'Čt', '5' : 'Pá', '6' : 'So', '0' : 'Ne'}  
+
+def tr(string_id):
+    """Vrací lokalizovaný text doplňku"""
+    return xbmcaddon.Addon().getLocalizedString(string_id)
+
+day_translation = {'1' : tr(30097), '2' : tr(30098), '3' : tr(30099), '4' : tr(30100), '5' : tr(30101), '6' : tr(30102), '0' : tr(30103)}  
+day_translation_short = {'1' : tr(30104), '2' : tr(30105), '3' : tr(30106), '4' : tr(30107), '5' : tr(30108), '6' : tr(30109), '0' : tr(30110)}  
 stream_caps = 'h265,adaptive2,vast,clientvast,webvtt'
 
 _url = sys.argv[0]
@@ -26,7 +31,7 @@ def check_settings():
     if not is_tfm() and not addon.getSetting('deviceid'):
         addon.setSetting('deviceid', str(uuid.uuid4()))
     if not addon.getSetting(account_key('username')) or not addon.getSetting(account_key('password')):
-        display_message('V nastavení je nutné mít vyplněné všechny přihlašovací údaje')
+        display_message(tr(30111))
         sys.exit()
 
 def get_url(**kwargs):
@@ -73,6 +78,20 @@ def parsetime(txt):
 def replace_by_html_entity(string):
     """Nahrazuje problémové znaky html entitami """ 
     return string.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace("'","&apos;").replace('"',"&quot;")
+
+# hodnoty výběru v nastavení se ukládají jako popisek v jazyce, ve kterém byly vybrány
+CHANNEL_NUMBERS_LABELS = {
+    'number': ('číslo kanálu', 'číslo kanála', 'channel number', '1'),
+    'order': ('pořadové číslo', 'poradové číslo', 'sequence number', '2')
+}
+
+def get_channel_numbers_mode():
+    """Vrací způsob zobrazení čísel kanálů: 'number', 'order' nebo '' (nezobrazovat)"""
+    value = addon.getSetting('channel_numbers').strip().lower()
+    for mode, labels in CHANNEL_NUMBERS_LABELS.items():
+        if value in labels or value == tr(30300 + (1 if mode == 'number' else 2)).lower():
+            return mode
+    return ''
 
 def get_color():
     """Vrací barvu z nastavení"""
@@ -140,7 +159,7 @@ class Settings:
     def is_settings_ok(self):
         """Kontroluje nastavení doplňku"""
         if not self.addon.getSetting(account_key('username')) or not self.addon.getSetting(account_key('password')):
-            display_message('V nastavení je nutné mít vyplněné přihlašovací údaje')
+            display_message(tr(30112))
             return False
         return True
 

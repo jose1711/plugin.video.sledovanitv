@@ -9,7 +9,7 @@ import hashlib
 from resources.lib.provider import account_key, is_tfm
 
 from resources.lib.api import call_api
-from resources.lib.utils import Settings, display_message
+from resources.lib.utils import Settings, display_message, tr
 
 class Session:
     SESSION_FILE = {'filename': 'session.txt', 'description': 'session'}
@@ -32,7 +32,7 @@ class Session:
                           serial=hashlib.sha256(mac.encode()).hexdigest())
         data = call_api(api='create-pairing', data=params)
         if 'err' in data or data.get('status', 0) != 1:
-            display_message('Problém při párování')
+            display_message(tr(30086))
             sys.exit()
         else:
             addon.setSetting(id=account_key('deviceid'), value=str(data["deviceId"]))
@@ -52,7 +52,7 @@ class Session:
                 params.update(unit='default', land='cz')
             data = call_api(api='device-login', data=params)
             if 'err' in data or data.get('status', 0) != 1 or not data.get('PHPSESSID'):
-                display_message('Problém při přihlášení')
+                display_message(tr(30087))
                 sys.exit()
             else:
                 self.sessionid = data['PHPSESSID']
@@ -60,7 +60,7 @@ class Session:
         else:
             if after_pair:
                 sys.exit()
-            display_message('Nespárované zařízení. Zkouším spárovat ...', 'info')
+            display_message(tr(30088), 'info')
             self.pair_device()
 
     def load_session(self):
@@ -91,5 +91,5 @@ class Session:
         settings = Settings()
         settings.reset_json_data(file_info=self.SESSION_FILE)
         self.create_session()
-        display_message('Byla vytvořena nová session', 'info')
+        display_message(tr(30089), 'info')
 

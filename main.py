@@ -8,15 +8,15 @@ import xbmcaddon
 
 from urllib.parse import parse_qsl
 
-from resources.lib.utils import get_url, check_settings
+from resources.lib.utils import get_url, check_settings, tr
 from resources.lib.live import list_live
 from resources.lib.archive import list_archive, list_archive_days, list_program
 from resources.lib.iptvsc import generate_playlist, generate_epg, iptv_sc_rec
 from resources.lib.stream import play_stream, play_recording, play_catchup, play_vod_stream
-from resources.lib.vod import list_categories, list_category, list_series
+from resources.lib.vod import list_categories, list_category, list_series, content_action
 from resources.lib.channels import Channels, manage_channels, list_channels_list_backups, list_channels_edit, edit_channel, delete_channel, change_channels_numbers
 from resources.lib.channels import list_channels_groups, add_channel_group, edit_channel_group, edit_channel_group_list_channels, edit_channel_group_add_channel, edit_channel_group_add_all_channels, edit_channel_group_delete_channel, select_channel_group, delete_channel_group
-from resources.lib.recordings import list_recordings, delete_recording, list_planning_recordings, list_rec_days, future_program, add_recording
+from resources.lib.recordings import list_recordings, list_series_recordings, delete_recording, list_planning_recordings, list_rec_days, future_program, add_recording
 from resources.lib.search import list_search, delete_search, program_search
 from resources.lib.profiles import list_profiles, set_active_profile
 from resources.lib.devices import list_devices, delete_device
@@ -30,14 +30,15 @@ def main_menu():
     addon = xbmcaddon.Addon()
     icons_dir = os.path.join(addon.getAddonInfo('path'), 'resources', 'images')
     menu_items = [
-        ('Živé vysílání', 'list_live', 'livetv.png'),
-        ('Archiv', 'list_archive', 'archive.png'),
-        ('Nahrávky', 'list_recordings', 'recordings.png'),
-        ('Videotéka', 'list_categories', 'categories.png'),
-        ('Vyhledávání', 'list_search', 'search.png'),
+        (tr(30000), 'list_live', 'livetv.png'),
+        (tr(30001), 'list_archive', 'archive.png'),
+        (tr(30002), 'list_recordings', 'recordings.png'),
+        (tr(30003), 'list_tips', 'categories.png'),
+        (tr(30004), 'list_categories', 'categories.png'),
+        (tr(30005), 'list_search', 'search.png'),
     ]
     if addon.getSetting('hide_settings_menu') != 'true':
-        menu_items.append(('Nastavení SledováníTV', 'list_settings', 'settings.png'))
+        menu_items.append((tr(30006), 'list_settings', 'settings.png'))
     for label, action, icon in menu_items:
         url = get_url(action=action, label=label)
         list_item = xbmcgui.ListItem(label=label)
@@ -67,6 +68,8 @@ def router(paramstring):
 
     elif action == 'list_recordings':
         list_recordings(params.get('label'))
+    elif action == 'list_series_recordings':
+        list_series_recordings(params.get('seriesId'), params.get('channel'), params.get('label'))
     elif action == 'list_planning_recordings':
         list_planning_recordings(params.get('label'))
     elif action == 'delete_recording':
@@ -78,10 +81,14 @@ def router(paramstring):
 
     elif action == 'list_categories':
         list_categories(params.get('label'))
+    elif action == 'list_tips':
+        list_categories(params.get('label'), 'tvTipsCatalog:homescreen')
     elif action == 'list_category':
         list_category(params.get('id'), params.get('label'))
     elif action == 'list_series':
         list_series(params.get('id'), params.get('label'))
+    elif action == 'content_action':
+        content_action(params.get('id'), params.get('name'))
 
     elif action == 'list_search':
         list_search(params.get('label'))

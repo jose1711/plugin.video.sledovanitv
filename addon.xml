@@ -1,4 +1,4 @@
-﻿<addon id="plugin.video.sledovanitv" name="SledováníTV" provider-name="waladir" version="1.0.5">
+﻿<addon id="plugin.video.sledovanitv" name="SledováníTV" provider-name="waladir" version="1.1.0">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="inputstream.adaptive" version="19.0.0"/>
@@ -26,6 +26,7 @@
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">SledováníTV</summary>
     <summary lang="cs_CZ">SledováníTV</summary>
+    <summary lang="sk_SK">SledováníTV</summary>
     <description lang="en_GB">
 [B]Doplněk pro SledováníTV[/B]
 VOD, živé vysílání, archiv, nahrávky, vytváření playlistu a EPG pro IPTV Simple Clienta
@@ -38,9 +39,26 @@ VOD, živé vysílání, archiv, nahrávky, vytváření playlistu a EPG pro IPT
 
 Další informace a podporu najdete na fóru www.xbmc-kodi.cz (https://www.xbmc-kodi.cz/prispevek-sledovanitv--13614)
     </description>
+    <description lang="sk_SK">
+[B]Doplnok pre SledováníTV[/B]
+VOD, živé vysielanie, archív, nahrávky, vytváranie playlistu a EPG pre IPTV Simple Clienta
+
+Ďalšie informácie a podporu nájdete na fóre www.xbmc-kodi.cz (https://www.xbmc-kodi.cz/prispevek-sledovanitv--13614)
+    </description>
     <platform>all</platform>
     <source>https://github.com/waladir/plugin.video.sledovanitv</source>
     <news>
+v1.1.0 (12.12.2026)
+- nová kategorie TV tipy (pořady z TV vysílání a seriály), nahrávání pořadů, které ještě nezačaly
+- přidání/odebrání pořadů a seriálů z oblíbených (kontextové menu)
+- zoskupení nahrávek seriálů do složek
+- videotéka: zobrazení popisu, délky a žánrů, ošetření nedostupnosti API
+- videotéka: oprava prázdných sekcí Fitness a Flopy (položky typu epizoda se nezobrazovaly)
+- archiv a nahrávky se přehrávají nativním přehrávačem Kodi (oprava zasekávání obrazu po převinutí, lze vypnout v nastavení)
+- informace o přehrávaném pořadu (název, popis, plakát, následující pořad) v živém vysílání a archivu
+- slovenský překlad (včetně nastavení; výchozí barva popisků zůstává česky)
+- POZOR: nové funkce byly otestovány pouze na tfm.sk (Kodi 21), na sledovanitv.cz nebyly ověřeny
+
 v1.0.5 (7.12.2026)
 - přidání podpory pro tfm.sk (od jose1711)
 

@@ -1,3 +1,14 @@
+v1.1.0 (12.12.2026)
+- nová kategorie TV tipy (pořady z TV vysílání a seriály), nahrávání pořadů, které ještě nezačaly
+- přidání/odebrání pořadů a seriálů z oblíbených (kontextové menu)
+- zoskupení nahrávek seriálů do složek
+- videotéka: zobrazení popisu, délky a žánrů, ošetření nedostupnosti API
+- videotéka: oprava prázdných sekcí Fitness a Flopy (položky typu epizoda se nezobrazovaly)
+- archiv a nahrávky se přehrávají nativním přehrávačem Kodi (oprava zasekávání obrazu po převinutí, lze vypnout v nastavení)
+- informace o přehrávaném pořadu (název, popis, plakát, následující pořad) v živém vysílání a archivu
+- slovenský překlad (včetně nastavení; výchozí barva popisků zůstává česky)
+- POZOR: nové funkce byly otestovány pouze na tfm.sk (Kodi 21), na sledovanitv.cz nebyly ověřeny
+
 v1.0.5 (7.12.2026)
 - přidání podpory pro tfm.sk (od jose1711)
 

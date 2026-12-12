@@ -14,7 +14,7 @@ import time
 import shutil
 from datetime import datetime
 
-from resources.lib.utils import Settings
+from resources.lib.utils import Settings, tr
 from resources.lib.api import call_api
 from resources.lib.session import Session
 from resources.lib.utils import get_url, plugin_id, log_message, display_message
@@ -26,10 +26,10 @@ def manage_channels(label):
     """Menu správy kanálů"""
     xbmcplugin.setPluginCategory(_handle, label)
     menu_items = [
-        ('Ruční editace', 'list_channels_edit', True),
-        ('Vlastní skupiny kanálů', 'list_channels_groups', True),
-        ('Aktualizovat kanály', 'reset_channels_list', False),
-        ('Obnovit seznam kanálů', 'list_channels_list_backups', True)
+        (tr(30012), 'list_channels_edit', True),
+        (tr(30013), 'list_channels_groups', True),
+        (tr(30014), 'reset_channels_list', False),
+        (tr(30015), 'list_channels_list_backups', True)
     ]
     for item_label, action, is_folder in menu_items:
         list_item = xbmcgui.ListItem(label=item_label)
@@ -52,9 +52,9 @@ def list_channels_edit(label):
         list_item.setArt({'thumb': channel['logo'], 'icon': channel['logo']})
         base_cmd = f"RunPlugin(plugin://{plugin_id}?action=change_channels_numbers&from_number={number}"
         list_item.addContextMenuItems([
-            ('Zvýšit čísla odsud', f"{base_cmd}&direction=increase)"),
-            ('Snížit čísla odsud', f"{base_cmd}&direction=decrease)"),
-            ('Odstranit kanál', f"RunPlugin(plugin://{plugin_id}?action=delete_channel&id={channel_id})")
+            (tr(30016), f"{base_cmd}&direction=increase)"),
+            (tr(30017), f"{base_cmd}&direction=decrease)"),
+            (tr(30018), f"RunPlugin(plugin://{plugin_id}?action=delete_channel&id={channel_id})")
         ])
         url = get_url(action='edit_channel', id=channel_id)
         xbmcplugin.addDirectoryItem(_handle, url, list_item, False)
@@ -66,13 +66,13 @@ def edit_channel(channel_id):
     channel = channels.channels.get(channel_id)
     if not channel:
         return
-    new_num = xbmcgui.Dialog().numeric(0, 'Číslo kanálu', str(channel['channel_number']))
+    new_num = xbmcgui.Dialog().numeric(0, tr(30019), str(channel['channel_number']))
     if new_num and int(new_num) > 0:
         new_num = int(new_num)
         channels_nums = channels.get_channels_list('channel_number', visible_filter=False)
         if new_num in channels_nums:
             name = channels_nums[new_num]['name']
-            display_message(f'Číslo {new_num} už má {name}')
+            display_message(tr(30150).format(new_num, name))
         else:
             channels.set_number(channel_id, new_num)
             xbmc.executebuiltin('Container.Refresh')
@@ -86,8 +86,8 @@ def delete_channel(id):
 def change_channels_numbers(from_number, direction):
     """Posun čísel kanálů"""
     channels = Channels()
-    title = 'Zvětšit' if direction == 'increase' else 'Zmenšit'
-    change = xbmcgui.Dialog().numeric(0, f'{title} čísla od {from_number} o:', '1')
+    title = tr(30020) if direction == 'increase' else tr(30021)
+    change = xbmcgui.Dialog().numeric(0, tr(30151).format(title, from_number), '1')
     if change and int(change) > 0:
         change = int(change)
         if direction == 'decrease':
@@ -95,7 +95,7 @@ def change_channels_numbers(from_number, direction):
         channels.change_channels_numbers(from_number, change)
         xbmc.executebuiltin('Container.Refresh')
     else:
-        display_message('Zadejte platné číslo!')
+        display_message(tr(30022))
 
 def list_channels_list_backups(label):
     """Vypíše seznam záloh kanálů"""
@@ -103,7 +103,7 @@ def list_channels_list_backups(label):
     channels = Channels() 
     backups = channels.get_backups()
     if not backups:
-        display_message('Neexistuje žádná záloha', 'info')
+        display_message(tr(30023), 'info')
         xbmcplugin.endOfDirectory(_handle, succeeded=False)
         return
     for path in sorted(backups, reverse=True): # Nejnovější nahoře
@@ -111,7 +111,7 @@ def list_channels_list_backups(label):
         parts = filename.replace('channels_backup_', '').replace('.txt', '').split('-')
         if len(parts) == 6:
             Y, M, D, h, m, s = parts
-            display_date = f"Záloha z {D}.{M}.{Y} v {h}:{m}:{s}"
+            display_date = tr(30152).format(D, M, Y, h, m, s)
             list_item = xbmcgui.ListItem(label=display_date)
             url = get_url(action='restore_channels', backup=path)
             xbmcplugin.addDirectoryItem(_handle, url, list_item, False)
@@ -121,39 +121,39 @@ def list_channels_groups(label):
     """Menu seznamu kanálů"""
     xbmcplugin.setPluginCategory(_handle, label)    
     channels_groups = Channels_groups()
-    xbmcplugin.addDirectoryItem(_handle, get_url(action='add_channel_group'), xbmcgui.ListItem(label='Nová skupina'), False)
+    xbmcplugin.addDirectoryItem(_handle, get_url(action='add_channel_group'), xbmcgui.ListItem(label=tr(30024)), False)
     if channels_groups.selected == None:
-        list_item = xbmcgui.ListItem(label='[B]Všechny kanály[/B]')
+        list_item = xbmcgui.ListItem(label=tr(30025))
     else:  
-        list_item = xbmcgui.ListItem(label='Všechny kanály')
-    url = get_url(action='list_channels_groups', label = 'Seznam kanálů / Skupiny kanálů')  
-    list_item.addContextMenuItems([('Vybrat skupinu', 'RunPlugin(plugin://' + plugin_id + '?action=select_channel_group&group=all)' ,)])       
+        list_item = xbmcgui.ListItem(label=tr(30026))
+    url = get_url(action='list_channels_groups', label = tr(30027))  
+    list_item.addContextMenuItems([(tr(30028), 'RunPlugin(plugin://' + plugin_id + '?action=select_channel_group&group=all)' ,)])       
     xbmcplugin.addDirectoryItem(_handle, url, list_item, True)    
     for group in channels_groups.groups:
         is_selected = channels_groups.selected == group
         display_label = f"[B]{group}[/B]" if is_selected else group
         list_item = xbmcgui.ListItem(label=display_label)
         list_item.addContextMenuItems([
-            ('Vybrat skupinu', f'RunPlugin(plugin://{plugin_id}?action=select_channel_group&group={quote(group)})'),
-            ('Smazat skupinu', f'RunPlugin(plugin://{plugin_id}?action=delete_channel_group&group={quote(group)})')
+            (tr(30028), f'RunPlugin(plugin://{plugin_id}?action=select_channel_group&group={quote(group)})'),
+            (tr(30029), f'RunPlugin(plugin://{plugin_id}?action=delete_channel_group&group={quote(group)})')
         ])
-        url = get_url(action='edit_channel_group', group=group, label=f"Skupiny kanálů/ {group}")
+        url = get_url(action='edit_channel_group', group=group, label=f"{tr(30153)}/ {group}")
         xbmcplugin.addDirectoryItem(_handle, url, list_item, True)
     xbmcplugin.endOfDirectory(_handle, cacheToDisc=False)
 
 def add_channel_group():
     """Vytvoření nového seznamu kanálů"""
-    input = xbmc.Keyboard('', 'Název skupiny')
+    input = xbmc.Keyboard('', tr(30030))
     input.doModal()
     if not input.isConfirmed(): 
         return
     group = input.getText().strip()
     if len(group) == 0:
-        display_message('Je nutné zadat název skupiny')
+        display_message(tr(30031))
         sys.exit()          
     channels_groups = Channels_groups()
     if group in channels_groups.groups:
-        display_message('Název skupiny je už použitý')
+        display_message(tr(30032))
         sys.exit()          
     channels_groups.add_channels_group(group)    
     xbmc.executebuiltin('Container.Refresh')
@@ -164,8 +164,8 @@ def edit_channel_group(group, label):
     channels_groups = Channels_groups()
     channels_list = Channels().get_channels_list('name', visible_filter=False)
     menu_items = [
-        (' Přidat kanál', 'edit_channel_group_list_channels', True),
-        (' Přidat všechny kanály', 'edit_channel_group_add_all_channels', False)
+        (tr(30033), 'edit_channel_group_list_channels', True),
+        (tr(30034), 'edit_channel_group_add_all_channels', False)
     ]
     for text, act, is_folder in menu_items:
         url = get_url(action=act, group=group, label=f"{group} / {text.strip()}")
@@ -176,13 +176,13 @@ def edit_channel_group(group, label):
             channel = channels_list[channel_name]
             list_item = xbmcgui.ListItem(label=channel_name)
             list_item.setArt({'thumb': channel['logo'], 'icon': channel['logo']})
-            list_item.addContextMenuItems([('Odstranit ze skupiny', f'RunPlugin(plugin://{plugin_id}?action=edit_channel_group_delete_channel&group={quote(group)}&channel={quote(channel_name)})')])
+            list_item.addContextMenuItems([(tr(30035), f'RunPlugin(plugin://{plugin_id}?action=edit_channel_group_delete_channel&group={quote(group)}&channel={quote(channel_name)})')])
             xbmcplugin.addDirectoryItem(_handle, '', list_item, False)
     xbmcplugin.endOfDirectory(_handle, cacheToDisc=False)
 
 def delete_channel_group(group):
     """Smazání seznamu kanálů"""
-    response = xbmcgui.Dialog().yesno('Smazání skupiny kanálů', 'Opravdu smazat skupinu kanálů ' + group + '?', nolabel = 'Ne', yeslabel = 'Ano')
+    response = xbmcgui.Dialog().yesno(tr(30036), tr(30037) + group + '?', nolabel = tr(30038), yeslabel = tr(30039))
     if response:
         channels_groups = Channels_groups()
         channels_groups.delete_channels_group(group)
@@ -194,7 +194,7 @@ def select_channel_group(group):
     channels_groups.select_group(group)
     xbmc.executebuiltin('Container.Refresh')
     if group != 'all' and not channels_groups.channels.get(group):
-        display_message('Skupina je prázdná')
+        display_message(tr(30040))
 
 def edit_channel_group_list_channels(group, label):
     """Seznam kanálů pro editaci seznamu kanálů"""
@@ -277,7 +277,7 @@ class Channels:
         channels = {}
         data = call_api(api = 'playlist', data = {'PHPSESSID': Session().sessionid})
         if 'err' in data or data.get('status', 0) != 1:
-            display_message('Problém při načtení kanálů')
+            display_message(tr(30041))
             return channels
         channelnum = 0
         for channel in data.get('channels', {}):        
@@ -326,12 +326,12 @@ class Channels:
         self.channels = {}
         self.valid_to = -1
         self.load_channels()
-        display_message('Seznam kanálů byl resetován', 'info')
+        display_message(tr(30042), 'info')
 
     def reset_channels(self):
         """Interaktivní reset s výběrem typu aktualizace."""
         addon = xbmcaddon.Addon()
-        is_full_reset = xbmcgui.Dialog().yesno('Aktualizace kanálů', 'Provést kompletní reset nebo jen aktualizovat stávající seznam kanálů?', 'Aktualizovat', 'Kompletní reset')
+        is_full_reset = xbmcgui.Dialog().yesno(tr(30043), tr(30044), tr(30045), tr(30046))
         if is_full_reset:
             self._full_reset()
         else:
@@ -340,7 +340,7 @@ class Channels:
                 return
             self.backup_channels()
             self.save_channels()
-            display_message('Seznam kanálů byl aktualizován', 'info')
+            display_message(tr(30047), 'info')
         output_dir = addon.getSetting('output_dir')
         if output_dir:
             from resources.lib.iptvsc import generate_playlist
@@ -377,7 +377,7 @@ class Channels:
     def restore_channels(self, backup):
         """Obnoví kanály ze zálohy a prodlouží jejich platnost."""
         if not os.path.exists(backup):
-            display_message('Záloha nenalezena')
+            display_message(tr(30048))
             return
 
         try:
@@ -387,13 +387,13 @@ class Channels:
                 data['valid_to'] = int(time.time() + 86400)
                 settings = Settings()
                 settings.save_json_data(self.CHANNELS_FILE, json.dumps(data))
-                display_message('Seznam kanálů byl obnoven', 'info')
+                display_message(tr(30049), 'info')
             else:
                 raise ValueError("Neplatný formát zálohy")
 
         except (json.JSONDecodeError, ValueError, IOError) as e:
             log_message(f"Chyba při obnově: {str(e)}")
-            display_message('Chyba při načtení zálohy')
+            display_message(tr(30050))
 
     def merge_channels(self):
         """Merguje data z API s lokálně uloženými. Vrací False, pokud se kanály z API nepodařilo načíst"""
@@ -518,4 +518,4 @@ class Channels_groups:
                     for channel_name in self.channels.get(group, []):
                         f.write(f"{group};{channel_name}\n")
         except IOError:
-            display_message('Chyba uložení skupiny')
+            display_message(tr(30051))

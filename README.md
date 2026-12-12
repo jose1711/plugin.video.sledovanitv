@@ -14,6 +14,17 @@ nebo pokud přestane fungovat, hodnotu aktualizujte. Jde o citlivý přihlašova
 údaj uložený lokálně v nastavení Kodi; nesdílejte ho ani související stream URL.
 </p>
 <p>
+v1.1.0 (12.12.2026)<br>
+- nová kategorie TV tipy (pořady z TV vysílání a seriály), nahrávání pořadů, které ještě nezačaly<br>
+- přidání/odebrání pořadů a seriálů z oblíbených (kontextové menu)<br>
+- zoskupení nahrávek seriálů do složek<br>
+- videotéka: zobrazení popisu, délky a žánrů, ošetření nedostupnosti API<br>
+- videotéka: oprava prázdných sekcí Fitness a Flopy (položky typu epizoda se nezobrazovaly)<br>
+- archiv a nahrávky se přehrávají nativním přehrávačem Kodi (oprava zasekávání obrazu po převinutí, lze vypnout v nastavení)<br>
+- informace o přehrávaném pořadu (název, popis, plakát, následující pořad) v živém vysílání a archivu<br>
+- slovenský překlad (včetně nastavení; výchozí barva popisků zůstává česky)<br>
+- POZOR: nové funkce byly otestovány pouze na tfm.sk (Kodi 21), na sledovanitv.cz nebyly ověřeny<br><br>
+
 v1.0.5 (7.12.2026)<br>
 - přidání podpory pro tfm.sk (od jose1711)<br><br>
 
