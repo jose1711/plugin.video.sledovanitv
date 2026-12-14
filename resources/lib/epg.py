@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import time
+import xbmcaddon
 
 from resources.lib.session import Session
 from resources.lib.api import call_api
@@ -13,14 +14,14 @@ def get_live_epg():
     epg_now, epg_next = {}, {}
     data = call_api(api = 'epg', data = {'detail': 'description,score,poster,backdrop,genres,rating', 'backdropSize' : '1280', 'posterSize' : '234', 'PHPSESSID' : Session().sessionid })    
     if 'err' in data or data.get('status', 0) != 1:
-        display_message('Problém při stažení EPG')
+        display_message(xbmcaddon.Addon().getLocalizedString(30058))
         return {}, {}
     for channel_id, items in data.get('channels', {}).items():
         for item in items:
             epgId = item['eventId']
             start = int(time.mktime(time.strptime(item['startTime'], '%Y-%m-%d %H:%M')))
             end = int(time.mktime(time.strptime(item['endTime'], '%Y-%m-%d %H:%M')))
-            duration = int(item.get('duration') or 0)
+            duration = int(item.get('duration') or 0) * 60 # API vrací minuty, Kodi očekává sekundy
             title = item.get('title', '')
             description = item.get('description') or ''
             year = str(item.get('year', ''))
@@ -41,7 +42,7 @@ def get_epg_date(channelKey, date, duration = 1440):
         params['channels'] = channelKey
     data = call_api(api = 'epg', data = params)
     if 'err' in data or data.get('status', 0) != 1:
-        display_message('Problém při stažení EPG')
+        display_message(xbmcaddon.Addon().getLocalizedString(30058))
         return {}
     else:
         for channel, items in data.get('channels', {}).items():
@@ -50,7 +51,7 @@ def get_epg_date(channelKey, date, duration = 1440):
                     epgId = item['eventId']
                     start = int(time.mktime(time.strptime(item['startTime'], '%Y-%m-%d %H:%M')))
                     end = int(time.mktime(time.strptime(item['endTime'], '%Y-%m-%d %H:%M')))
-                    duration = int(item.get('duration') or 0)
+                    duration = int(item.get('duration') or 0) * 60 # API vrací minuty, Kodi očekává sekundy
                     title = item.get('title', '')
                     description = item.get('description') or ''
                     year = str(item.get('year', ''))
@@ -88,4 +89,14 @@ def epg_listitem(list_item, epg, icon):
             infotag.setYear(int(epg['year']))
         else:
             list_item.setInfo('video', {'year': int(epg['year'])})
+    if epg.get('duration') and str(epg['duration']).isdigit():
+        if kodi_version >= 20:
+            infotag.setDuration(int(epg['duration']))
+        else:
+            list_item.setInfo('video', {'duration': int(epg['duration'])})
+    if epg.get('genres'):
+        if kodi_version >= 20:
+            infotag.setGenres(list(epg['genres']))
+        else:
+            list_item.setInfo('video', {'genre': list(epg['genres'])})
     return list_item

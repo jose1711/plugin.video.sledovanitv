@@ -1,3 +1,12 @@
+v1.1.0 (14.12.2026)    
+- nová kategorie TV tipy (pořady z TV vysílání a seriály)
+- přidání/odebrání pořadů a seriálů z oblíbených (kontextové menu)
+- seskupování nahrávek seriálů do složek
+- doplnění metadat
+- oprava zobrazení epizod
+- archiv a nahrávky se přehrávají bez ISA
+- slovenský překlad
+
 v1.0.5 (7.12.2026)
 - přidání podpory pro tfm.sk (od jose1711)
 

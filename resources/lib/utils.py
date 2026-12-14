@@ -5,6 +5,7 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 import uuid
+import re
 from resources.lib.provider import account_key, data_directory, is_tfm
 
 from xbmcvfs import translatePath
@@ -14,19 +15,20 @@ from urllib.parse import urlencode
 import json
 
 plugin_id = 'plugin.video.sledovanitv'
-day_translation = {'1' : 'Pondělí', '2' : 'Úterý', '3' : 'Středa', '4' : 'Čtvrtek', '5' : 'Pátek', '6' : 'Sobota', '0' : 'Neděle'}  
-day_translation_short = {'1' : 'Po', '2' : 'Út', '3' : 'St', '4' : 'Čt', '5' : 'Pá', '6' : 'So', '0' : 'Ne'}  
+addon = xbmcaddon.Addon()
+day_translation = {'1' : addon.getLocalizedString(30097), '2' : addon.getLocalizedString(30098), '3' : addon.getLocalizedString(30099), '4' : addon.getLocalizedString(30100), '5' : addon.getLocalizedString(30101), '6' : addon.getLocalizedString(30102), '0' : addon.getLocalizedString(30103)}  
+day_translation_short = {'1' : addon.getLocalizedString(30104), '2' : addon.getLocalizedString(30105), '3' : addon.getLocalizedString(30106), '4' : addon.getLocalizedString(30107), '5' : addon.getLocalizedString(30108), '6' : addon.getLocalizedString(30109), '0' : addon.getLocalizedString(30110)}  
 stream_caps = 'h265,adaptive2,vast,clientvast,webvtt'
 
 _url = sys.argv[0]
-addon = xbmcaddon.Addon()
 
 def check_settings():
     """Kontroluje jestli jsou vyplněné přihlašovací údaje v nastavení doplňku"""    
+    migrate_channel_numbers()
     if not is_tfm() and not addon.getSetting('deviceid'):
         addon.setSetting('deviceid', str(uuid.uuid4()))
     if not addon.getSetting(account_key('username')) or not addon.getSetting(account_key('password')):
-        display_message('V nastavení je nutné mít vyplněné všechny přihlašovací údaje')
+        display_message(addon.getLocalizedString(30111))
         sys.exit()
 
 def get_url(**kwargs):
@@ -73,6 +75,23 @@ def parsetime(txt):
 def replace_by_html_entity(string):
     """Nahrazuje problémové znaky html entitami """ 
     return string.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace("'","&apos;").replace('"',"&quot;")
+
+def migrate_channel_numbers():
+    """Změna hodnoty channel_numbers v nastavení ze stringu na index"""
+    CHANNEL_NUMBERS_LEGACY = {'nezobrazovat': 0, 'číslo kanálu': 1, 'pořadové číslo': 2}
+    filename = os.path.join(translatePath(addon.getAddonInfo('profile')), 'settings.xml')
+    try:
+        with open(filename, 'r', encoding='utf-8') as f:
+            match = re.search(r'<setting id="channel_numbers"[^>]*>([^<]*)</setting>', f.read())
+    except (IOError, OSError):
+        return
+    if match and not match.group(1).strip().isdigit():
+        addon.setSettingInt('channel_numbers', CHANNEL_NUMBERS_LEGACY.get(match.group(1).strip().lower(), 0))
+
+def get_channel_numbers_mode():
+    """Vrací způsob zobrazení čísel kanálů: 'number', 'order' nebo '' (nezobrazovat)"""
+    channel_numbers = {'1': 'number', '2': 'order'}
+    return channel_numbers.get(addon.getSetting('channel_numbers').strip(), '')
 
 def get_color():
     """Vrací barvu z nastavení"""
@@ -140,7 +159,7 @@ class Settings:
     def is_settings_ok(self):
         """Kontroluje nastavení doplňku"""
         if not self.addon.getSetting(account_key('username')) or not self.addon.getSetting(account_key('password')):
-            display_message('V nastavení je nutné mít vyplněné přihlašovací údaje')
+            display_message(addon.getLocalizedString(30112))
             return False
         return True
 

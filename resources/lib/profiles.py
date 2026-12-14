@@ -3,6 +3,7 @@ import sys
 import xbmc
 import xbmcgui
 import xbmcplugin
+import xbmcaddon
 
 from resources.lib.api import call_api
 from resources.lib.utils import get_url, display_message
@@ -27,7 +28,7 @@ def set_active_profile(profile_id):
     """Nastavení profilu jako aktivního"""  
     data = call_api(api = 'switch-profile', data = {'profile': profile_id, 'PHPSESSID': Session().sessionid})
     if 'err' in data or data.get('status', 0) != 1:
-        display_message('Problém při nastavení aktivního profilu')
+        display_message(xbmcaddon.Addon().getLocalizedString(30071))
     xbmc.executebuiltin('Container.Refresh')
 
 def get_profiles():
@@ -35,7 +36,7 @@ def get_profiles():
     profiles = []
     data = call_api(api = 'user-profiles', data = {'PHPSESSID': Session().sessionid})
     if 'err' in data or data.get('status', 0) != 1 or not data.get('profiles'):
-        display_message('Problém při načtení profilů')
+        display_message(xbmcaddon.Addon().getLocalizedString(30072))
     else:
         for profile in data.get('profiles', {}):
             profiles.append({'id': profile.get('id'), 'name': profile.get('name')})

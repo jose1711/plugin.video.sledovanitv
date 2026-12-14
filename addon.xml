@@ -1,4 +1,4 @@
-﻿<addon id="plugin.video.sledovanitv" name="SledováníTV" provider-name="waladir" version="1.0.5">
+﻿<addon id="plugin.video.sledovanitv" name="SledováníTV" provider-name="waladir" version="1.1.0">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="inputstream.adaptive" version="19.0.0"/>
@@ -27,7 +27,7 @@
     <summary lang="en_GB">SledováníTV</summary>
     <summary lang="cs_CZ">SledováníTV</summary>
     <description lang="en_GB">
-[B]Doplněk pro SledováníTV[/B]
+[B]Doplněk pro SledováníTV a tfm.sk[/B]
 VOD, živé vysílání, archiv, nahrávky, vytváření playlistu a EPG pro IPTV Simple Clienta
 
 Další informace a podporu najdete na fóru www.xbmc-kodi.cz (https://www.xbmc-kodi.cz/prispevek-sledovanitv--13614)
@@ -41,6 +41,15 @@ Další informace a podporu najdete na fóru www.xbmc-kodi.cz (https://www.xbmc-
     <platform>all</platform>
     <source>https://github.com/waladir/plugin.video.sledovanitv</source>
     <news>
+v1.1.0 (14.12.2026)    
+- nová kategorie TV tipy (pořady z TV vysílání a seriály)
+- přidání/odebrání pořadů a seriálů z oblíbených (kontextové menu)
+- seskupování nahrávek seriálů do složek
+- doplnění metadat
+- oprava zobrazení epizod
+- archiv a nahrávky se přehrávají bez ISA
+- slovenský překlad
+
 v1.0.5 (7.12.2026)
 - přidání podpory pro tfm.sk (od jose1711)
 

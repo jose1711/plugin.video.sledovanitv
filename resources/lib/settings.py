@@ -2,18 +2,20 @@
 import sys
 import xbmcgui
 import xbmcplugin
+import xbmcaddon
 
 from resources.lib.utils import get_url
 
 def list_settings(label):
     """Menu Nastavení SledováníTV"""
+    addon = xbmcaddon.Addon()
     handle = int(sys.argv[1])
     xbmcplugin.setPluginCategory(handle, label)
     menu_items = [
-        ('Kanály', 'manage_channels', True),
-        ('Profily', 'list_profiles', True),
-        ('Zařízení', 'list_devices', True),
-        ('Nastavení doplňku', 'addon_settings', False)
+        (addon.getLocalizedString(30090), 'manage_channels', True),
+        (addon.getLocalizedString(30091), 'list_profiles', True),
+        (addon.getLocalizedString(30092), 'list_devices', True),
+        (addon.getLocalizedString(30093), 'addon_settings', False)
     ]
     for item_label, action, is_folder in menu_items:
         list_item = xbmcgui.ListItem(label=item_label)

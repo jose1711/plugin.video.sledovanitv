@@ -22,27 +22,29 @@ _handle = int(sys.argv[1])
 
 def list_search(label):
     """Vypíše menu pro vyhledávání včetně historie"""
+    addon = xbmcaddon.Addon()
     xbmcplugin.setPluginCategory(_handle, label)
-    list_item = xbmcgui.ListItem(label='Nové hledání')
-    url = get_url(action='program_search', query='-----', label=f"{label} / Nové hledání")
+    list_item = xbmcgui.ListItem(label=addon.getLocalizedString(30081))
+    url = get_url(action='program_search', query='-----', label=f"{label} / {addon.getLocalizedString(30081)}")
     xbmcplugin.addDirectoryItem(_handle, url, list_item, True)
     for item in load_search_history():
         list_item = xbmcgui.ListItem(label=item)
         url = get_url(action='program_search', query=item, label=f"{label} / {item}")
-        list_item.addContextMenuItems([('Smazat', f"RunPlugin(plugin://{plugin_id}?action=delete_search&query={quote(item)})")])
+        list_item.addContextMenuItems([(addon.getLocalizedString(30082), f"RunPlugin(plugin://{plugin_id}?action=delete_search&query={quote(item)})")])
         xbmcplugin.addDirectoryItem(_handle, url, list_item, True)
     xbmcplugin.endOfDirectory(_handle, cacheToDisc=False)
 
 def program_search(query, label):
     """Samotné vyhledávání"""
+    addon = xbmcaddon.Addon()
     xbmcplugin.setPluginCategory(_handle, label)
     xbmcplugin.setContent(_handle, 'movies')
     if query == '-----':
-        kb = xbmc.Keyboard('', 'Hledat')
+        kb = xbmc.Keyboard('', addon.getLocalizedString(30083))
         kb.doModal()
         if not kb.isConfirmed() or not kb.getText():
             if kb.isConfirmed(): 
-                display_message('Je potřeba zadat vyhledávaný řetězec')
+                display_message(addon.getLocalizedString(30084))
             xbmcplugin.endOfDirectory(_handle, succeeded=False)
             return
         query = kb.getText()
@@ -50,7 +52,7 @@ def program_search(query, label):
 
     data = call_api(api='epg-search', data={ 'query': query, 'detail': 'description,poster,backdrop', 'backdropSize': '1280', 'posterSize': '234', 'PHPSESSID': Session().sessionid})
     if 'err' in data or data.get('status', 0) != 1:
-        display_message('Problém při vyhledávání')
+        display_message(addon.getLocalizedString(30085))
         xbmcplugin.endOfDirectory(_handle, succeeded=False)
         return
     if 'events' in data and len(data['events']) > 0:
