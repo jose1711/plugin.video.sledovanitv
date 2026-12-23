@@ -25,6 +25,8 @@ def set_stream_properties(list_item, archive=False, fromstart=False):
             prop('inputstream.adaptive.manifest_type', 'hls')
         if fromstart:
             prop('inputstream.adaptive.play_timeshift_buffer', 'true')
+        else: # odstup od živého okraje; výchozích 16 s je u 10s segmentů jen 1 segment a obraz se zasekává
+            prop('inputstream.adaptive.live_delay', '30')
     list_item.setMimeType('application/vnd.apple.mpegurl')
     list_item.setContentLookup(False)
 
